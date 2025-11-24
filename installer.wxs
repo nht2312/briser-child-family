@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 
+  REQUIRES: WiX Toolset v3 or v4
+  COMPILE WITH: 
+  candle.exe installer.wxs
+  light.exe -ext WixUIExtension -ext WixUtilExtension installer.wixobj -o BriserSetup.msi
+-->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Briser Family Monitor" Language="1033" Version="1.0.0.0" Manufacturer="Briser Team" UpgradeCode="PUT-GUID-HERE">
+    <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Feature Id="ProductFeature" Title="Briser Monitor" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+    </Feature>
+
+    <UI>
+      <UIRef Id="WixUI_InstallDir" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchApplication">WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 and NOT Installed</Publish>
+    </UI>
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch Briser UI" />
+
+    <!-- Launch UI after install -->
+    <Property Id="WixShellExecTarget" Value="[#BriserUIExe]" />
+    <CustomAction Id="LaunchApplication" BinaryKey="WixCA" DllEntry="WixShellExec" Impersonate="yes" />
+  </Product>
+
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="Briser Family Monitor" />
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="Briser Monitor" />
+      </Directory>
+    </Directory>
+  </Fragment>
+
+  <Fragment>
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      
+      <!-- Service Component -->
+      <Component Id="ServiceComponent" Guid="PUT-GUID-HERE">
+        <File Id="BriserServiceExe" Source="publish\Service\Briser.Service.exe" KeyPath="yes" />
+        <!-- Install Service -->
+        <ServiceInstall Id="ServiceInstaller" Type="ownProcess" Vital="yes" Name="BriserService" DisplayName="Briser Family Monitor Service" Description="Monitors usage time and security." Start="auto" Account="LocalSystem" ErrorControl="normal" />
+        <ServiceControl Id="StartService" Start="install" Stop="both" Remove="uninstall" Name="BriserService" Wait="yes" />
+      </Component>
+
+      <!-- UI Component -->
+      <Component Id="UIComponent" Guid="PUT-GUID-HERE">
+        <File Id="BriserUIExe" Source="publish\UI\Briser.UI.exe" />
+        <Shortcut Id="ApplicationStartMenuShortcut" Directory="ApplicationProgramsFolder" Name="Briser Monitor" WorkingDirectory="INSTALLFOLDER" Icon="BriserIcon.exe" IconIndex="0" Advertise="yes" />
+      </Component>
+
+      <!-- Watchdog Component -->
+      <Component Id="WatchdogComponent" Guid="PUT-GUID-HERE">
+        <File Id="BriserWatchdogExe" Source="publish\Watchdog\Briser.Watchdog.exe" />
+      </Component>
+
+      <!-- Config Component (Empty/Template) -->
+      <!-- Note: Real config is generated at runtime -->
+
+    </ComponentGroup>
+  </Fragment>
+
+  <Fragment>
+    <Icon Id="BriserIcon.exe" SourceFile="publish\UI\Briser.UI.exe" />
+  </Fragment>
+</Wix>

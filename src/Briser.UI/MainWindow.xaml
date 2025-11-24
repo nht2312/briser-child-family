@@ -1,0 +1,15 @@
+<Window x:Class="Briser.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Briser Monitor" Height="450" Width="800"
+        WindowStyle="None" ResizeMode="NoResize" Topmost="True" WindowState="Maximized"
+        ShowInTaskbar="False">
+    <Grid Background="#1e1e1e">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="Briser System Locked" Foreground="White" FontSize="32" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+            <TextBlock Text="Enter Reason to Unlock:" Foreground="Gray" FontSize="16" HorizontalAlignment="Center"/>
+            <TextBox x:Name="ReasonBox" Width="300" Height="30" Margin="0,10,0,10"/>
+            <Button Content="Unlock" Width="100" Height="30" Click="Unlock_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
