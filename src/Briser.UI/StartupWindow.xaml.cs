@@ -28,5 +28,10 @@ namespace Briser.UI
                 System.Windows.MessageBox.Show("Please enter valid time and reason.");
             }
         }
+
+        private void Admin_Click(object sender, RoutedEventArgs e)
+        {
+            new AdminLoginWindow().ShowDialog();
+        }
     }
 }

@@ -15,5 +15,7 @@
             
             <Button Content="Start Session" Width="150" Height="35" Click="Start_Click" Background="#007acc" Foreground="White"/>
         </StackPanel>
+        
+        <Button Content="⚙ Admin" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10" Width="60" Height="25" Click="Admin_Click" Background="Transparent" Foreground="Gray" BorderThickness="0"/>
     </Grid>
 </Window>

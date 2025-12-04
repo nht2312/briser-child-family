@@ -1,3 +1,4 @@
+using Briser.Common;
 using System.Windows;
 
 namespace Briser.UI
@@ -8,24 +9,31 @@ namespace Briser.UI
         {
             base.OnStartup(e);
 
-            // Show Startup Dialog
-            var startup = new StartupWindow();
-            if (startup.ShowDialog() == true)
+            var config = ConfigManager.Load();
+            if (string.IsNullOrEmpty(config.AdminPasswordHash))
             {
-                // User provided reason/time
-                var mainWindow = new MainWindow();
-                // Keep it hidden until Lock command or manual show
-                mainWindow.Show(); 
-                mainWindow.Hide(); 
+                // First time setup
+                new PasswordSetupWindow().Show();
             }
             else
             {
-                // User closed startup without input -> Shutdown or Force Lock?
-                // For now, force shutdown of UI (Service will restart it via Watchdog/Launch)
-                // Or better, just start MainWindow hidden so screenshots work.
+                // Normal flow
+                LaunchStartup();
+            }
+        }
+
+        public static void LaunchStartup()
+        {
+            var startup = new StartupWindow();
+            if (startup.ShowDialog() == true)
+            {
                 var mainWindow = new MainWindow();
                 mainWindow.Show();
                 mainWindow.Hide();
+            }
+            else
+            {
+                Application.Current.Shutdown();
             }
         }
     }
